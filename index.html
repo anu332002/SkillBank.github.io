@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Bank - Micro Skill Leasing Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .gradient-tertiary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .card-float {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-float:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .bounce-slow {
+            animation: bounce-slow 3s infinite;
+        }
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .slide-in {
+            animation: slide-in 0.8s ease-out;
+        }
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+        .skill-icon {
+            transition: all 0.3s ease;
+        }
+        .skill-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Mobile App Header -->
+    <header class="gradient-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-10"></div>
+        <!-- Floating Elements -->
+        <div class="absolute top-10 left-10 w-20 h-20 bg-white bg-opacity-20 rounded-full bounce-slow"></div>
+        <div class="absolute top-32 right-16 w-12 h-12 bg-yellow-400 bg-opacity-30 rounded-full bounce-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-16 h-16 bg-pink-400 bg-opacity-20 rounded-full bounce-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="relative z-10 px-6 py-8">
+            <!-- App Bar -->
+            <div class="flex justify-between items-center mb-8">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white bg-opacity-20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-2xl">🏦</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">Skill Bank</h1>
+                        <p class="text-xs text-purple-200">Micro Skill Leasing</p>
+                    </div>
+                </div>
+                <div class="flex space-x-3">
+                    <button class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-lg">🔔</span>
+                    </button>
+                    <button class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                        <span class="text-lg">👤</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="text-center mb-8">
+                <div class="inline-block bg-yellow-400 text-purple-900 px-4 py-2 rounded-full font-bold text-sm mb-4 glow-effect">
+                    🚀 Under Pragyan Public School Leadership
+                </div>
+                <h2 class="text-4xl font-bold mb-4 leading-tight slide-in">
+                    Lease Your Skills,<br>
+                    <span class="text-yellow-300">Earn Instantly!</span>
+                </h2>
+                <p class="text-lg text-purple-100 mb-6 px-4">
+                    Connect with opportunities within 20-30km radius of Jewar. 
+                    Perfect for students and locals with spare time!
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-2xl p-4">
+                        <div class="text-2xl font-bold">2K+</div>
+                        <div class="text-xs text-purple-200">Active Users</div>
+                    </div>
+                    <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-2xl p-4">
+                        <div class="text-2xl font-bold">₹15K</div>
+                        <div class="text-xs text-purple-200">Avg Monthly</div>
+                    </div>
+                    <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-2xl p-4">
+                        <div class="text-2xl font-bold">30km</div>
+                        <div class="text-xs text-purple-200">Service Area</div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex space-x-3">
+                    <button class="flex-1 bg-yellow-400 text-purple-900 py-4 rounded-2xl font-bold text-lg hover:bg-yellow-300 transition-all glow-effect">
+                        Start Earning 💰
+                    </button>
+                    <button class="flex-1 border-2 border-white text-white py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-purple-600 transition-all">
+                        Browse Skills 🔍
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Target Audience Cards -->
+    <section class="px-6 py-8 -mt-6 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Students Card -->
+            <div class="gradient-secondary rounded-3xl p-6 text-white card-float">
+                <div class="flex items-center mb-4">
+                    <div class="w-14 h-14 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mr-4">
+                        <span class="text-3xl">🎓</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">For Students</h3>
+                        <p class="text-pink-100">Within 20-30km of Jewar</p>
+                    </div>
+                </div>
+                <p class="text-pink-100 mb-4">
+                    Turn your academic knowledge into income! Perfect for school and college students.
+                </p>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-3 text-center">
+                        <div class="text-lg font-bold">📚 Tutoring</div>
+                        <div class="text-xs">₹200-600/hr</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-xl p-3 text-center">
+                        <div class="text-lg font-bold">💻 Tech Help</div>
+                        <div class="text-xs">₹300-800/hr</div>
+                    </div>
+                </div>
+                <button class="w-full bg-white text-pink-600 py-3 rounded-xl font-bold hover:bg-pink-50 transition-colors">
+                    Student Opportunities →
+                </button>
+            </div>
+
+            <!-- Locals Card -->
+            <div class="gradient-tertiary rounded-3xl p-6 text-white card-float">
+                <div class="flex items-center mb-4">
+                    <div class="w-14 h-14 bg-white bg-opacity-20 rounded-2xl flex items-center justify-center mr-4">
+                        <span class="text-3xl">🏘️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">For Locals</h3>
+                        <p class="text-cyan-100">Free time? Earn money!</p>
+                    </div>
+                </div>
+                <p class="text-cyan-100 mb-4">
+                    Use your life skills and experience. Flexible timing, work when you want!
+                </p>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-3 text-center">
+                        <div class="text-lg font-bold">🔧 Services</div>
+                        <div class="text-xs">₹400-1200/job</div>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-xl p-3 text-center">
+                        <div class="text-lg font-bold">🍳 Cooking</div>
+                        <div class="text-xs">₹200-800/order</div>
+                    </div>
+                </div>
+                <button class="w-full bg-white text-cyan-600 py-3 rounded-xl font-bold hover:bg-cyan-50 transition-colors">
+                    Local Opportunities →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Skills Carousel -->
+    <section class="px-6 py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold text-gray-900">🔥 Trending Skills</h3>
+            <button class="text-purple-600 font-medium">View All →</button>
+        </div>
+        
+        <div class="flex space-x-4 overflow-x-auto pb-4">
+            <!-- Skill Cards -->
+            <div class="min-w-[160px] bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-4 card-float border border-blue-200">
+                <div class="skill-icon text-4xl mb-3 text-center">📖</div>
+                <h4 class="font-bold text-center mb-2">Math Tutoring</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹300-600/hr</div>
+                    <div class="text-xs text-gray-600">High Demand</div>
+                </div>
+            </div>
+
+            <div class="min-w-[160px] bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-4 card-float border border-purple-200">
+                <div class="skill-icon text-4xl mb-3 text-center">💻</div>
+                <h4 class="font-bold text-center mb-2">Web Design</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹800-2000</div>
+                    <div class="text-xs text-gray-600">Per Project</div>
+                </div>
+            </div>
+
+            <div class="min-w-[160px] bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4 card-float border border-green-200">
+                <div class="skill-icon text-4xl mb-3 text-center">🎨</div>
+                <h4 class="font-bold text-center mb-2">Graphic Design</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹500-1500</div>
+                    <div class="text-xs text-gray-600">Per Design</div>
+                </div>
+            </div>
+
+            <div class="min-w-[160px] bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-4 card-float border border-yellow-200">
+                <div class="skill-icon text-4xl mb-3 text-center">🍳</div>
+                <h4 class="font-bold text-center mb-2">Home Cooking</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹150-400</div>
+                    <div class="text-xs text-gray-600">Per Meal</div>
+                </div>
+            </div>
+
+            <div class="min-w-[160px] bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-4 card-float border border-pink-200">
+                <div class="skill-icon text-4xl mb-3 text-center">📱</div>
+                <h4 class="font-bold text-center mb-2">Social Media</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹1000-3000</div>
+                    <div class="text-xs text-gray-600">Per Month</div>
+                </div>
+            </div>
+
+            <div class="min-w-[160px] bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-2xl p-4 card-float border border-indigo-200">
+                <div class="skill-icon text-4xl mb-3 text-center">🚗</div>
+                <h4 class="font-bold text-center mb-2">Local Transport</h4>
+                <div class="text-center">
+                    <div class="text-green-600 font-bold">₹200-600</div>
+                    <div class="text-xs text-gray-600">Per Trip</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="px-6 py-8 bg-white mx-6 rounded-3xl shadow-lg">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">⚡ Quick Actions</h3>
+        <div class="grid grid-cols-2 gap-4">
+            <button class="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-6 rounded-2xl text-center card-float">
+                <div class="text-3xl mb-2">🎯</div>
+                <div class="font-bold">Find Work</div>
+                <div class="text-xs opacity-80">Browse available gigs</div>
+            </button>
+            <button class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-6 rounded-2xl text-center card-float">
+                <div class="text-3xl mb-2">💼</div>
+                <div class="font-bold">Post Skill</div>
+                <div class="text-xs opacity-80">Offer your services</div>
+            </button>
+            <button class="bg-gradient-to-r from-green-500 to-teal-500 text-white p-6 rounded-2xl text-center card-float">
+                <div class="text-3xl mb-2">📊</div>
+                <div class="font-bold">My Earnings</div>
+                <div class="text-xs opacity-80">Track your income</div>
+            </button>
+            <button class="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 rounded-2xl text-center card-float">
+                <div class="text-3xl mb-2">⭐</div>
+                <div class="font-bold">Reviews</div>
+                <div class="text-xs opacity-80">Build your reputation</div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section class="px-6 py-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">🌟 Success Stories</h3>
+        <div class="space-y-4">
+            <div class="bg-white rounded-2xl p-6 shadow-lg card-float">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">A</div>
+                    <div>
+                        <h5 class="font-bold">Ankit Sharma</h5>
+                        <p class="text-sm text-gray-600">Student • Greater Noida</p>
+                    </div>
+                    <div class="ml-auto text-right">
+                        <div class="text-green-600 font-bold">₹18K/month</div>
+                        <div class="text-xs text-gray-500">Tutoring</div>
+                    </div>
+                </div>
+                <p class="text-gray-700">"Started with just 2 students, now teaching 15+ kids online. Skill Bank made it so easy to connect with parents!"</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-lg card-float">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-4">P</div>
+                    <div>
+                        <h5 class="font-bold">Priya Devi</h5>
+                        <p class="text-sm text-gray-600">Homemaker • Jewar</p>
+                    </div>
+                    <div class="ml-auto text-right">
+                        <div class="text-green-600 font-bold">₹12K/month</div>
+                        <div class="text-xs text-gray-500">Cooking</div>
+                    </div>
+                </div>
+                <p class="text-gray-700">"My tiffin service started with 3 orders, now I serve 25+ families daily. Perfect for my schedule!"</p>
+            </div>
+        </div>
+        <button class="w-full mt-4 text-purple-600 font-medium py-3">View More Stories →</button>
+    </section>
+
+    <!-- How It Works -->
+    <section class="px-6 py-8 bg-gray-100 mx-6 rounded-3xl">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">🚀 How It Works</h3>
+        <div class="space-y-6">
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                <div>
+                    <h4 class="font-bold">Sign Up & Verify</h4>
+                    <p class="text-sm text-gray-600">Create profile, add skills, get verified by school</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                <div>
+                    <h4 class="font-bold">Browse or Post</h4>
+                    <p class="text-sm text-gray-600">Find work or offer your skills to nearby users</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                <div>
+                    <h4 class="font-bold">Connect & Work</h4>
+                    <p class="text-sm text-gray-600">Chat, negotiate, and complete the task</p>
+                </div>
+            </div>
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">4</div>
+                <div>
+                    <h4 class="font-bold">Get Paid</h4>
+                    <p class="text-sm text-gray-600">Secure payment directly to your account</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Coverage -->
+    <section class="px-6 py-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">📍 Service Coverage Area</h3>
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-6 text-center">
+            <div class="text-6xl mb-4">🗺️</div>
+            <h4 class="text-xl font-bold mb-2">20-30km Radius from Jewar</h4>
+            <p class="text-gray-600 mb-4">Covering major areas around Pragyan Public School</p>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+                <div class="bg-white rounded-lg p-2">Greater Noida</div>
+                <div class="bg-white rounded-lg p-2">Yamuna Expressway</div>
+                <div class="bg-white rounded-lg p-2">Dadri</div>
+                <div class="bg-white rounded-lg p-2">Bulandshahr Road</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="gradient-primary text-white mx-6 rounded-3xl p-8 mb-8">
+        <div class="text-center">
+            <h3 class="text-3xl font-bold mb-4">Ready to Start?</h3>
+            <p class="text-purple-100 mb-6">Join 2000+ students and locals already earning through Skill Bank!</p>
+            <div class="space-y-3">
+                <button class="w-full bg-yellow-400 text-purple-900 py-4 rounded-2xl font-bold text-lg hover:bg-yellow-300 transition-all glow-effect">
+                    Download App & Start Earning 🚀
+                </button>
+                <div class="flex justify-center space-x-4 text-sm">
+                    <span>✅ Free to join</span>
+                    <span>✅ Secure payments</span>
+                    <span>✅ School verified</span>
+                </di
